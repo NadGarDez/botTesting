@@ -1,0 +1,34 @@
+# Directorios virtuales y entornos
+venv/
+env/
+.venv/
+.env/
+
+# Archivos de caché y compilación
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+.tox/
+
+# Archivos específicos de Django
+/static_collected/  # O la ruta donde haces collectstatic
+/media/             # Archivos subidos por usuarios
+*.log
+*.pot
+*.mo
+db.sqlite3          # <--- Lo he mantenido comentado para que sepas dónde iría, pero NO se va a ignorar al estar comentado
+
+# Configuración sensible (si usas variables de entorno)
+.env
+settings_local.py
+local_settings.py
+
+# Archivos de sistema y editores
+.DS_Store
+.vscode/
+.idea/
+.history
+*~
