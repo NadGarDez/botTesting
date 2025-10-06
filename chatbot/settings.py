@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-56v#nadyp&r1(&31%%$98c%-ls79z0qh8_pm_ekq^e%yu4#zty
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['wtchatbot-02a41a5cb10f.herokuapp.com']
 
 
 # Application definition
