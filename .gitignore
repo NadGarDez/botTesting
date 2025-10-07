@@ -6,6 +6,7 @@ env/
 
 # Archivos de caché y compilación
 __pycache__/
+*/__pycache__/
 *.pyc
 *.pyd
 *.pyo
