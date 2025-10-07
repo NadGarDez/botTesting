@@ -19,6 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('bot/telegram', include('telegram.urls')),
+    path('bot/telegram/', include('telegram.urls')),
     path('bot/whatsapp/', include('whatsapp.urls')),
 ]
