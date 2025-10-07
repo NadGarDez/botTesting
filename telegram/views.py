@@ -1,5 +1,6 @@
 from django.shortcuts import render, HttpResponse
 from django.conf import settings
+import requests
 
 token = settings.TELEGRAM_BOT_TOKEN
 
@@ -19,6 +20,18 @@ def telegram_webhook(request):
             text = update_data['message']['text']
             print(f"Chat ID: {chat_id}, Text: {text}")
             
+            url = f"https://api.telegram.org/bot{token}/sendMessage"
+            payload = {
+                "chat_id": chat_id,
+                "text": text
+            }
+            headers = {
+                "Content-Type": "application/json"
+            }
+            response = requests.post(url, json=payload, headers=headers)
+            print(f"Telegram API response: {response.status_code}, {response.text}")
+            return
             
+    else:
+        return HttpResponse("Hello, this is the Telegram webhook endpoint.")   
     
-    return HttpResponse("Telegram Webhook")
