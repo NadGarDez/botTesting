@@ -8,8 +8,6 @@ from django.http import JsonResponse
 
 token = settings.TELEGRAM_BOT_TOKEN
 
-print(token)
-
 @csrf_exempt
 def telegram_webhook(request):
     if request.method != 'POST':

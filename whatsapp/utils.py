@@ -1,9 +1,9 @@
 import requests
 import os
 import json
+from django.http import HttpResponse
 
 WHATSAPP_ACCESS_TOKEN = os.environ.get('WHATSAPP_ACCESS_TOKEN')
-print("Token:", WHATSAPP_ACCESS_TOKEN)
 WHATSAPP_PHONE_ID = os.environ.get('WHATSAPP_PHONE_ID')
 API_VERSION = "v22.0" 
 
@@ -47,3 +47,4 @@ def send_whatsapp_text_message(recipient_number: str, message_text: str):
 
     except requests.exceptions.RequestException as e:
         return {"status": "error", "message": f"Error de conexión: {e}"}
+    

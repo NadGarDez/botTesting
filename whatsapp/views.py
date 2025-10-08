@@ -4,6 +4,7 @@ import json
 import os
 from datetime import datetime
 from .utils import send_whatsapp_text_message
+from chatbot.deepSeekConnection import ai_client
 
 VERIFY_TOKEN = '1234'
 @csrf_exempt
@@ -60,3 +61,20 @@ def whatsapp_webhook(request):
             return HttpResponse('Internal Server Error', status=500)
 
     return HttpResponse('Método no permitido', status=405)
+
+
+
+def deepseekTestConnetion(request):
+    if not ai_client:
+        return HttpResponse("Servicio de IA no disponible debido a error de configuración.", status=503)
+
+    try:
+        response = ai_client.chat.completions.create(
+            model="deepseek-chat",
+            messages=[{"role": "user", "content": "Genera un JSON de prueba."}]
+        )
+        result_text = response.choices[0].message.content
+        return HttpResponse(f"Respuesta de IA: {result_text}")
+        
+    except Exception as e:
+        return HttpResponse(f"Error al llamar a la IA: {e}", status=500)
