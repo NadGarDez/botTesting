@@ -3,6 +3,7 @@ import os
 import json
 
 WHATSAPP_ACCESS_TOKEN = os.environ.get('WHATSAPP_ACCESS_TOKEN')
+print("Token:", WHATSAPP_ACCESS_TOKEN)
 WHATSAPP_PHONE_ID = os.environ.get('WHATSAPP_PHONE_ID')
 API_VERSION = "v22.0" 
 
